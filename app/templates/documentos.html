@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Controle de Documentos - SENAC{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/documentos.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Controle de Documentos</h2>
+        </div>
+        <div class="card-content">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar por nome, curso ou turma (mín. 3 caracteres)..." class="search-input">
+            </div>
+            <div class="table-wrapper">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Aluno</th>
+                            <th>Curso</th>
+                            <th>Certidão</th>
+                            <th>RG</th>
+                            <th>CPF</th>
+                            <th>Endereço</th>
+                            <th>Foto</th>
+                            <th>Histórico</th>
+                            <th>Certificado</th>
+                            <th>Diploma</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="docsTable">
+                        <tr>
+                            <td colspan="11" class="text-center text-muted">Carregando documentos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="docModal">
+    <div class="modal-content modal-md">
+        <div class="modal-header">
+            <h2>Controle de Documentos</h2>
+            <button class="btn-close" id="closeModalBtn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="docForm">
+                <div class="form-group">
+                    <label for="studentSelect">Aluno *</label>
+                    <select id="studentSelect" required>
+                        <option value="">Selecione um aluno...</option>
+                    </select>
+                </div>
+                <fieldset class="form-section">
+                    <legend>Documentos</legend>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="docs" value="certidao"> Certidão de Nascimento
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="docs" value="rg"> RG do Aluno
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="docs" value="cpf"> CPF do Aluno
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="docs" value="endereco"> Comprovante de Endereço
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="docs" value="foto"> Foto do Aluno
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="docs" value="historico"> Histórico Escolar
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="docs" value="certificado"> Certificado de Conclusão
+                        </label>
+                        <p class="text-muted diploma-hint">
+                            Diploma Registrado: marcado automaticamente ao criar o registro de diploma.
+                        </p>
+                    </div>
+                </fieldset>
+                <div class="checkbox-actions" style="margin-bottom: 0.5rem;">
+                    <button type="button" class="btn btn-sm btn-outline btn-hover-blue" id="marcarTodosDocs">Marcar todos</button>
+                    <button type="button" class="btn btn-sm btn-outline btn-hover-red" id="desmarcarTodosDocs">Desmarcar todos</button>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelBtn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/documentos.js') }}" defer></script>
+{% endblock %}

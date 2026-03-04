@@ -1,0 +1,56 @@
+/**
+ * Estilos específicos da página Registro e Acompanhamento
+ */
+
+.combobox-aluno {
+    position: relative;
+}
+
+.combobox-aluno input[type="text"] {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.combobox-aluno input[type="text"]:disabled {
+    background: #eee;
+    cursor: not-allowed;
+}
+
+.combobox-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+}
+
+.combobox-dropdown.show {
+    display: block;
+}
+
+.combobox-dropdown li {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+}
+
+.combobox-dropdown li[data-id]:hover {
+    background: #f0f7ff;
+}
+
+.combobox-dropdown li.combobox-empty {
+    color: #666;
+    cursor: default;
+}

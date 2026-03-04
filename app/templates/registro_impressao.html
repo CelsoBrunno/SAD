@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livro de Registro de Diploma - {{ aluno.nome }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registro_impressao.css') }}">
+</head>
+<body>
+    <div class="doc-border">
+        <div class="header-row">
+            <span><span class="label">Livro:</span> {{ reg.livro_registro or '—' }}</span>
+            <span><span class="label">Registro nº</span> {{ reg.numero_registro_diploma or '—' }}</span>
+            <span><span class="label">Data de Registro:</span> {{ reg.data_emissao_diploma.strftime('%d/%m/%Y') if reg.data_emissao_diploma else '—' }}</span>
+        </div>
+
+        <div class="data-row">
+            <span class="left"><span class="label">Turma/Curso:</span> {{ aluno.turma }} - {{ aluno.curso }}</span>
+            <span class="right"><span class="label">Conclusão:</span> {{ data_conclusao }}</span>
+        </div>
+        <div class="data-row">
+            <span class="left"><span class="label">Aluno:</span> {{ aluno.nome }}</span>
+            <span class="right"><span class="label">Data de Nascimento:</span> {{ aluno.data_nascimento.strftime('%d/%m/%Y') if aluno.data_nascimento else '—' }}</span>
+        </div>
+        <div class="data-row">
+            <span class="left"><span class="label">Nacionalidade:</span> {{ aluno.nacionalidade or 'Brasileira' }}</span>
+            <span class="right"><span class="label">Naturalidade:</span> {{ aluno.naturalidade or '—' }} <span class="label spacer-uf">UF:</span> {{ aluno.uf or '—' }}</span>
+        </div>
+        <div class="data-row triple">
+            <span><span class="label">Identidade:</span> {{ aluno.rg or '—' }}</span>
+            <span><span class="label">Expedidor:</span> {{ aluno.rg_expedidor or '—' }}</span>
+            <span><span class="label">Data Expedição:</span> {{ aluno.rg_data_expedicao.strftime('%d/%m/%Y') if aluno.rg_data_expedicao else '—' }}</span>
+        </div>
+        <div class="data-row">
+            <span><span class="label">CPF:</span> {{ cpf_fmt }}</span>
+        </div>
+
+        <div class="signatures">
+            <div class="signature-block">
+                <p>Bruna de Oliveira Macedo Pires</p>
+                <p>Secretaria Escolar Reg nº 2213</p>
+                <p>Colégio Integrado Polivalente</p>
+                <p>Brasília - DF</p>
+            </div>
+            <div class="signature-block">
+                <p>Alline Cesar Pereira da Silva Caldas</p>
+                <p>Diretora Escolar Reg nº 4687</p>
+                <p>Faculdade SENAC/DF</p>
+                <p>Brasília - DF</p>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <div class="obs-label label">Observações:</div>
+            {% if reg.observacoes %}
+            <p>{{ reg.observacoes }}</p>
+            {% endif %}
+            <p class="assinatura-line"><span class="label">Recebi originais em</span> ___/___/_____ <span class="label">Assinatura do Aluno (a)</span>____________________________________</p>
+        </div>
+    </div>
+</body>
+</html>

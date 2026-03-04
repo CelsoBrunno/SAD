@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastro de Alunos - SENAC{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/alunos.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Cadastro de Alunos</h2>
+            <button class="btn btn-primary" id="newStudentBtn">+ Novo Aluno</button>
+        </div>
+        <div class="card-content">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Buscar por nome, CPF, curso ou turma (mín. 3 caracteres)..." class="search-input">
+            </div>
+            <div class="table-wrapper">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>CPF</th>
+                            <th>Curso</th>
+                            <th>Turma</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTable">
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">Carregando alunos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="studentModal">
+    <div class="modal-content modal-lg">
+        <div class="modal-header">
+            <h2 id="modalTitle">Novo Aluno</h2>
+            <button class="btn-close" id="closeModalBtn">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="studentForm">
+                <fieldset class="form-section">
+                    <legend>Dados Pessoais</legend>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="cpf">CPF *</label>
+                            <input type="text" id="cpf" name="cpf" required inputmode="numeric" maxlength="14" placeholder="000.000.000-00" title="Digite o CPF e saia do campo para buscar dados de cadastro existente">
+                        </div>
+                        <div class="form-group">
+                            <label for="nome">Nome Completo *</label>
+                            <input type="text" id="nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dataNascimento">Data de Nascimento *</label>
+                            <input type="date" id="dataNascimento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rg">RG *</label>
+                            <input type="text" id="rg" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="rgExpedidor">Expedidor do RG</label>
+                            <input type="text" id="rgExpedidor" name="rgExpedidor" placeholder="Ex: SESP/DF">
+                        </div>
+                        <div class="form-group">
+                            <label for="rgDataExpedicao">Data de Expedição do RG</label>
+                            <input type="date" id="rgDataExpedicao" name="rgDataExpedicao">
+                        </div>
+                        <div class="form-group">
+                            <label for="nacionalidade">Nacionalidade</label>
+                            <input type="text" id="nacionalidade" name="nacionalidade" placeholder="Ex: Brasileira">
+                        </div>
+                        <div class="form-group">
+                            <label for="naturalidade">Naturalidade</label>
+                            <input type="text" id="naturalidade" name="naturalidade" placeholder="Ex: Brasília">
+                        </div>
+                        <div class="form-group">
+                            <label for="uf">UF</label>
+                            <input type="text" id="uf" name="uf" maxlength="2" placeholder="Ex: DF">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                    <legend>Dados dos Responsáveis</legend>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="nomeMae">Nome da Mãe *</label>
+                            <input type="text" id="nomeMae" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nomePai">Nome do Pai</label>
+                            <input type="text" id="nomePai">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                    <legend>Contato</legend>
+                    <div class="form-grid">
+                        <div class="form-group full">
+                            <label for="endereco">Endereço Completo *</label>
+                            <input type="text" id="endereco" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefone">Telefone *</label>
+                            <input type="tel" id="telefone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                    <legend>Dados Acadêmicos</legend>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="curso">Curso *</label>
+                            <input type="text" id="curso" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="turma">Turma *</label>
+                            <input type="text" id="turma" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="turno">Turno *</label>
+                            <select id="turno" required>
+                                <option value="">Selecione...</option>
+                                <option value="manha">Manhã</option>
+                                <option value="tarde">Tarde</option>
+                                <option value="noite">Noite</option>
+                                <option value="integral">Integral</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="anoIngresso">Ano de Ingresso *</label>
+                            <input type="number" id="anoIngresso" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="anoFormatura">Ano de Formatura</label>
+                            <input type="number" id="anoFormatura">
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status *</label>
+                            <select id="status" required>
+                                <option value="">Selecione...</option>
+                                <option value="ativo">Ativo</option>
+                                <option value="concluido">Concluído</option>
+                                <option value="evadido">Evadido</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelBtn">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Aluno</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/alunos.js') }}" defer></script>
+{% endblock %}
